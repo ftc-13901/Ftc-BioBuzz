@@ -31,9 +31,8 @@ public class PathsAndPoses {
     }
 
     // start close shoot to park
-    public static final Pose startFacingUpHive = poseFactory.of(59, 8.5, 270);
-    private final Pose parkClose = poseFactory.of(14, 95.5, 270);
-    private final Pose startShootToParkControl1 = poseFactory.of(23, 15, 0);
+    public final Pose parkClose = poseFactory.of(14, 95.5, 270);
+    public final Pose startShootToParkControl1 = poseFactory.of(23, 15, 0);
 
     public Path startShootToPark() {
         return Paths.curve(startFacingUpHive, startShootToParkControl1, parkClose).constant(parkClose);
@@ -42,8 +41,8 @@ public class PathsAndPoses {
 
     // from wait shoot to park
     public static final Pose startFacingDownHive = poseFactory.of(57.5, 134, 90);
-    private final Pose waitShootPark = poseFactory.of(9, 118, 90);
-    private final Pose waitShootParkControl1 = poseFactory.of(58, 115, 0);
+    public final Pose waitShootPark = poseFactory.of(9, 118, 90);
+    public final Pose waitShootParkControl1 = poseFactory.of(58, 115, 0);
 
     public Path waitShootPark() {
         return Paths.curve(startFacingDownHive, waitShootParkControl1, waitShootPark).linear(startFacingDownHive, waitShootPark);
@@ -51,25 +50,18 @@ public class PathsAndPoses {
 
 
     // 2 cycle
-    private final Pose gardenLineup = poseFactory.of(8.5, 14.5, 270);
-    private final Pose gardenPickup = poseFactory.of(8.5, 6, -90);
-    private final Pose shoot2 = poseFactory.of(61.5, 132.5, -270);
-    private final Pose gardenToShoot2Control1 = poseFactory.of(35, 30, 0);
-    private final Pose gardenToShoot2Control2 = poseFactory.of(0, 107, 0);
-    private final Pose gardenToShoot2Control3 = poseFactory.of(58, 108, 0);
-    private final Pose gardenToShoot2Segment1Heading = poseFactory.of(60, 133, 270);
-    private final Pose gardenToShoot2Segment2Start = poseFactory.of(60, 133, -90);
-    private final Pose gardenToShoot2Segment2End = poseFactory.of(60, 133, 90);
-    private final Pose parkFar = poseFactory.of(13, 110, 90);
-    private final Pose shoot2ToParkControl1 = poseFactory.of(63, 115, 0);
+    public final Pose gardenLineup = poseFactory.of(8.5, 14.5, 270);
+    public final Pose gardenPickup = poseFactory.of(8.5, 6, -90);
+    public final Pose shoot2 = poseFactory.of(61.5, 132.5, -270);
+    public final Pose gardenToShoot2Control1 = poseFactory.of(35, 30, 0);
+    public final Pose gardenToShoot2Control2 = poseFactory.of(0, 107, 0);
+    public final Pose gardenToShoot2Control3 = poseFactory.of(58, 108, 0);
+    public final Pose gardenToShoot2Segment1Heading = poseFactory.of(60, 133, 270);
+    public final Pose gardenToShoot2Segment2Start = poseFactory.of(60, 133, -90);
+    public final Pose gardenToShoot2Segment2End = poseFactory.of(60, 133, 90);
+    public final Pose parkFar = poseFactory.of(13, 110, 90);
+    public final Pose shoot2ToParkControl1 = poseFactory.of(63, 115, 0);
 
-    public Path startToGardenLineup() {
-        return Paths.line(startFacingUpHive, gardenLineup).linear(startFacingUpHive, gardenLineup);
-    }
-
-    public Path gardenPickup() {
-        return Paths.line(gardenLineup, gardenPickup).tangent();
-    }
 
     public Path gardenToShoot2() {
         return Paths.curve(gardenPickup, gardenToShoot2Control1, gardenToShoot2Control2, gardenToShoot2Control3, shoot2).heading(Interpolator.piecewise().until(0.1, Interpolator.constant(gardenToShoot2Segment1Heading)).until(1, Interpolator.linear(gardenToShoot2Segment2Start, gardenToShoot2Segment2End)));
@@ -82,18 +74,44 @@ public class PathsAndPoses {
 
 
 
-    private final Pose gardenToParkControl1 = poseFactory.of(45, 47, 0);
+    public final Pose gardenToParkControl1 = poseFactory.of(45, 47, 0);
 
     public Path gardenToPark() {
         return Paths.curve(gardenPickup, gardenToParkControl1, parkClose).constant(gardenPickup);
     }
 
-    private final Pose farShootToPickupControl1 = poseFactory.of(69, 107.5, 0);
-    private final Pose farShootToPickupControl2 = poseFactory.of(0, 130, 0);
-    private final Pose farShootToPickupControl3 = poseFactory.of(42, 22.5, 0);
+    public final Pose farShootToPickupControl1 = poseFactory.of(69, 107.5, 0);
+    public final Pose farShootToPickupControl2 = poseFactory.of(0, 130, 0);
+    public final Pose farShootToPickupControl3 = poseFactory.of(42, 22.5, 0);
 
     public Path farShootToPickup() {
         return Paths.curve(startFacingDownHive, farShootToPickupControl1, farShootToPickupControl2, farShootToPickupControl3, gardenLineup).linear(startFacingDownHive, gardenLineup);
+    }
+
+    public static final Pose startFacingUpHive = poseFactory.of(59, 10, 270);
+
+    public final Pose nextToStartButMoveRight = poseFactory.of(63, 10, -90);
+    public final Pose beforeShootToTurn = poseFactory.of(59, 120, -90);
+    public final Pose point5 = poseFactory.of(59, 132, 90);
+
+    public Path startToGardenLineup() {
+        return Paths.line(startFacingUpHive, gardenLineup).constant(gardenLineup);
+    }
+
+    public Path gardenPickup() {
+        return Paths.line(gardenLineup, gardenPickup).tangent();
+    }
+
+    public Path pickupBackToStart() {
+        return Paths.line(gardenPickup, nextToStartButMoveRight).constant(nextToStartButMoveRight);
+    }
+
+    public Path StartToTurnSpot() {
+        return Paths.line(nextToStartButMoveRight, beforeShootToTurn).constant(beforeShootToTurn);
+    }
+
+    public Path turnSpotToShoot2() {
+        return Paths.line(beforeShootToTurn, point5).constant(point5);
     }
 
 

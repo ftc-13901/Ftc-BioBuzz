@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.auto.runnables.blue.close;
+package org.firstinspires.ftc.teamcode.opmodes.auto.runnables.UnusedUtils.Blue.Close;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.ivy.Command;
@@ -10,10 +10,11 @@ import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
 
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
+import dev.nextftc.robot.opmode.NextUtility;
 import dev.nextftc.robot.triggers.Trigger;
 
-@NextAutonomous(name = "BlueCloseShootPickup", group = "Blue Close")
-public class BlueCloseShootPickup extends NextOpMode {
+@NextUtility(name = "BlueCloseShootPickupPark")
+public class BlueCloseShootPickupPark extends NextOpMode {
 
     private final ZeliaRobot robot;
     private Routines routines;
@@ -21,7 +22,7 @@ public class BlueCloseShootPickup extends NextOpMode {
 
     private Command autoRoutine;
 
-    public BlueCloseShootPickup(ZeliaRobot robot){
+    public BlueCloseShootPickupPark(ZeliaRobot robot){
         super(robot);
         this.robot = robot;
         robot.setAlliance(Alliance.BLUE);
@@ -35,7 +36,7 @@ public class BlueCloseShootPickup extends NextOpMode {
 
         routines = new Routines(robot);
 
-        autoRoutine = routines.shootPickup();
+        autoRoutine = routines.shootPickupPark();
         autoRoutine.schedule(); // Make sure you schedule it
     }
 

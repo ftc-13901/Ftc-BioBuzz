@@ -72,12 +72,13 @@ public class Routines {
         return sequential(
                 commands.timedShoot(5000),
                 commands.followPathTimeout(paths.startToGardenLineup(),2),
-                commands.intakePathTimeout(paths.gardenPickup(),3),
+                commands.intakePathTimeout(paths.gardenPickup(),1),
                 commands.timedIntake(500),
-                commands.followPathTimeout(paths.gardenToShoot2(),5)
-                        .with(robot.setupShoot()),
+                commands.followPathTimeout(paths.pickupBackToStart(),2),
+                commands.followPathTimeout(paths.StartToTurnSpot(),3),
+                commands.followPathTimeout(paths.turnSpotToShoot2(),1),
                 commands.timedShoot(5000),
-                commands.intakePathTimeout(paths.shoot2ToPark(),4)
+                commands.intakePathTimeout(paths.shoot2ToPark(),3)
         );
     }
 

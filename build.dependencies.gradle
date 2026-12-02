@@ -13,8 +13,9 @@ dependencies {
     implementation 'org.firstinspires.ftc:OnBotJava:12.0.0'
     implementation 'org.firstinspires.ftc:Hardware:12.0.0'
     implementation 'org.firstinspires.ftc:FtcCommon:12.0.0'
-    implementation 'org.firstinspires.ftc:Vision:12.0.0'
+    //noinspection GradleDependency
     implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'com.acmerobotics.dashboard:dashboard:0.6.0'
 
     //Pedro
     implementation 'com.pedropathing:revhub:3.0.2'
@@ -27,8 +28,11 @@ dependencies {
 
     //NextFTC
 
+    //noinspection NewerVersionAvailable
     implementation 'dev.nextftc.v2:control:0.3.0'
+    //noinspection NewerVersionAvailable
     implementation 'dev.nextftc.v2:hardware:0.3.0'
+    //noinspection NewerVersionAvailable
     implementation 'dev.nextftc.v2:robot:0.3.0'
 
 //    implementation 'dev.frozenmilk.sinister:Sloth:0.3.2'

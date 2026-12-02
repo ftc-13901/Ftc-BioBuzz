@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.auto.runnables.red.far;
+package org.firstinspires.ftc.teamcode.opmodes.auto.runnables.UnusedUtils.Red.Close;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.ivy.Command;
@@ -10,10 +10,11 @@ import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
 
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
+import dev.nextftc.robot.opmode.NextUtility;
 import dev.nextftc.robot.triggers.Trigger;
 
-@NextAutonomous(name = "RedWaitFarShootSimpleDrive", group = "Red Far")
-public class RedWaitFarShootSimpleDrive extends NextOpMode {
+@NextUtility(name = "RedCloseShootSimpleDrive")
+public class RedCloseShootSimpleDrive extends NextOpMode {
 
     private final ZeliaRobot robot;
     private Routines routines;
@@ -21,7 +22,7 @@ public class RedWaitFarShootSimpleDrive extends NextOpMode {
 
     private Command autoRoutine;
 
-    public RedWaitFarShootSimpleDrive(ZeliaRobot robot){
+    public RedCloseShootSimpleDrive(ZeliaRobot robot){
         super(robot);
         this.robot = robot;
         robot.setAlliance(Alliance.RED);
@@ -35,7 +36,7 @@ public class RedWaitFarShootSimpleDrive extends NextOpMode {
 
         routines = new Routines(robot);
 
-        autoRoutine = routines.waitSimpleShootDrive();
+        autoRoutine = routines.simpleShootDrive();
         autoRoutine.schedule(); // Make sure you schedule it
     }
 
