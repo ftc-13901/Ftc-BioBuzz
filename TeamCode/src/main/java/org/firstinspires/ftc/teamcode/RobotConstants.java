@@ -19,6 +19,15 @@ import dev.nextftc.units.measuretypes.AngularVelocity;
 public class RobotConstants {
 
     /** Constants for the intake Mechanism */
+    public static class ArmsConstants{
+        public static final String armsLeftServoName = "LeftArm";
+        public static final String armsRightServoName = "RightArm";
+        public static final NextMotor.Direction armsLeftServoDirection = NextMotor.Direction.REVERSE;
+        public static final NextMotor.Direction armsRightServoDirection = NextMotor.Direction.FORWARD;
+
+        public static final double upPosition = 0;
+        public static final double downPosition = 1;
+    }
     public static class IntakeConstants{
         public static final String intakeRollerName = "intakeRoller";
         public static final String intakeLeftServoName = "leftIntake";
