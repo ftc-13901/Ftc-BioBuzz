@@ -15,6 +15,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.robotcore.internal.webserver.websockets.CommandNotImplementedException;
 import org.firstinspires.ftc.teamcode.RobotConstants;
 import org.firstinspires.ftc.teamcode.RobotConstants.FlywheelConstants;
 
@@ -254,8 +255,13 @@ public class FlywheelBackup implements Mechanism {
     public void periodic(){
         if(activated){
             flywheel.setVelocity((target.into(RotationsPerMinute)/60)* FlywheelConstants.ticksPerRevolution);
-        } else {
-            flywheel.setPower(0);
+        } else{
+            try {
+                flywheel.getConnectionInfo();
+                flywheel.setPower(0);
+            } catch(NullPointerException e){
+                System.out.println("Flywheel not existant ruh-roh");
+            }
         }
     }
 

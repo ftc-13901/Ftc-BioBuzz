@@ -50,10 +50,13 @@ public abstract class BaseTeleOp extends NextOpMode {
 // The UH-OH something got stuck.™ Rotates everything backward while the back button is being held
         gp1.back().or(gp2.back()).whileTrue(robot.runEverythingReverse());
 
-        gp1.x()
-                .onTrue(robot.getArms().setArmUpCommand())
-                .onFalse(robot.getArms().setArmDownCommand()
-        );
+//        gp1.x()
+//                .onTrue(robot.getArms().setArmUpCommand())
+//                .onFalse(robot.getArms().setArmDownCommand()
+//        );
+//
+//        // arms oh crap button
+//        gp1.start().onTrue(robot.getArms().stopArmsCommand());
 
 //      ---------- Gamepad 1 ----------
 

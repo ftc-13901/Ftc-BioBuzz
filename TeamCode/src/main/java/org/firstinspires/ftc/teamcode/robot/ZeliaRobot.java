@@ -52,7 +52,7 @@ public class ZeliaRobot implements NextRobot {
     private final Intake intake = new Intake();
     private final Windmill windmill = new Windmill();
     private final Drivetrain drivetrain = new Drivetrain();
-    private final Arms arms = new Arms();
+//    private final Arms arms = new Arms();
 
     private Alliance alliance = Alliance.NONE;
 
@@ -66,7 +66,7 @@ public class ZeliaRobot implements NextRobot {
     public FlywheelBackup getFlywheel() {
         return flywheel;
     }
-    public Arms getArms() {return arms;}
+//    public Arms getArms() {return arms;}
 
     /**
      * Gets the intake mechanism
@@ -375,7 +375,7 @@ public class ZeliaRobot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(intake, flywheel, windmill, drivetrain,arms);
+        return Set.of(intake, flywheel, windmill, drivetrain/*, arms*/);
     }
 
 }
