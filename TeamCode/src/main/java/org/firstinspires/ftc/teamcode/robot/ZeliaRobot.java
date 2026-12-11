@@ -53,6 +53,8 @@ public class ZeliaRobot implements NextRobot {
     private final Windmill windmill = new Windmill();
     private final Drivetrain drivetrain = new Drivetrain();
 
+    private final Arms arms = new Arms();
+
     private Alliance alliance = Alliance.NONE;
 
     /** NextRobot requires an empty constructor to be able to automatically create this class. */
@@ -64,6 +66,10 @@ public class ZeliaRobot implements NextRobot {
      */
     public FlywheelBackup getFlywheel() {
         return flywheel;
+    }
+
+    public Arms getArms(){
+        return arms;
     }
 
     /**
@@ -373,7 +379,7 @@ public class ZeliaRobot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(intake, flywheel, windmill, drivetrain);
+        return Set.of(intake, flywheel, windmill, drivetrain, arms);
     }
 
 }
