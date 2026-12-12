@@ -6,7 +6,7 @@ import com.pedropathing.ivy.Scheduler;
 
 import org.firstinspires.ftc.teamcode.data.Alliance;
 import org.firstinspires.ftc.teamcode.opmodes.auto.commands.Routines;
-import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
+import org.firstinspires.ftc.teamcode.robot.ForceBot;
 
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
@@ -15,13 +15,13 @@ import dev.nextftc.robot.triggers.Trigger;
 @NextAutonomous(name = "RedWaitFarShootPark", group = "Red Far")
 public class RedWaitFarShootPark extends NextOpMode {
 
-    private final ZeliaRobot robot;
+    private final ForceBot robot;
     private Routines routines;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private Command autoRoutine;
 
-    public RedWaitFarShootPark(ZeliaRobot robot){
+    public RedWaitFarShootPark(ForceBot robot){
         super(robot);
         this.robot = robot;
         robot.setAlliance(Alliance.RED);

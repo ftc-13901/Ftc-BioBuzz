@@ -9,22 +9,21 @@ import com.pedropathing.ivy.Scheduler;
 
 import org.firstinspires.ftc.teamcode.mechanisms.touchpad.Touchpad;
 import org.firstinspires.ftc.teamcode.opmodes.auto.paths.PathsAndPoses;
-import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
+import org.firstinspires.ftc.teamcode.robot.ForceBot;
 
 import dev.nextftc.robot.opmode.NextOpMode;
-import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.triggers.CommandGamepad;
 import dev.nextftc.robot.triggers.Trigger;
 
 
 public abstract class BaseTeleOp extends NextOpMode {
-    public final ZeliaRobot robot;
+    public final ForceBot robot;
     CommandGamepad gp1;
     public static Touchpad touchpad;
     CommandGamepad gp2;
 
 
-    public BaseTeleOp(ZeliaRobot robot) {
+    public BaseTeleOp(ForceBot robot) {
         super(robot);
         this.robot = robot;
         Scheduler.reset();
@@ -51,16 +50,15 @@ public abstract class BaseTeleOp extends NextOpMode {
         gp1.back().or(gp2.back()).whileTrue(robot.runEverythingReverse());
 
         gp1.x()
-                .onFalse(robot.getArms().setArmUpCommand().with(robot.getIntake().intakeCommand()))
-                .onTrue(robot.getArms().setArmDownCommand().with(robot.getIntake().stopIntakeCommand())
-                );
+                .onTrue(robot.getArms().toggleCommand().with(robot.getIntake().toggleCommand()));
         gp1.start().onTrue(robot.getArms().stopArmsCommand());
 
 //      ---------- Gamepad 1 ----------
 
         // AutoDrive™ to the shoot pose and shoot. (only while A is being held)
-        gp1.a().or(gp1.cross()).whileTrue(robot.driveToShootSpotThenShoot())
-                .onFalse(instant(()->robot.getDrivetrain().getDefaultCommand().schedule()));
+//        gp1.a().or(gp1.cross())
+//                .whileTrue(robot.driveToShootSpotThenShoot())
+//                .onFalse(instant(()->robot.getDrivetrain().getDefaultCommand().schedule()));
 
         // Intake while the Left Bumper is being held
         gp1.leftBumper().or(gp2.leftBumper())
@@ -72,9 +70,9 @@ public abstract class BaseTeleOp extends NextOpMode {
                 .whileTrue(robot.shootAtRPM(2678));
 
         // Turn to target (whilst still allowing movement) and shoot while the Right Trigger is being held
-        gp1.leftTrigger().isOver(0.2)
-                .whileTrue(robot.turnToTargetAndShoot(gamepad1))
-                .onFalse(instant(()->robot.getDrivetrain().getDefaultCommand().schedule()));
+//        gp1.leftTrigger().isOver(0.2)
+//                .whileTrue(robot.turnToTargetAndShoot(gamepad1))
+//                .onFalse(instant(()->robot.getDrivetrain().getDefaultCommand().schedule()));
 
         // Shoot normally (without moving the drivetrain) while the left trigger is being held
         gp1.rightTrigger().isOver(0.2).whileTrue(robot.shoot());

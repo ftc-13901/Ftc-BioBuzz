@@ -7,18 +7,17 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
-import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.opmodes.auto.paths.PathsAndPoses;
-import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
+import org.firstinspires.ftc.teamcode.robot.ForceBot;
 
 public class AutoCommands {
 //    private final Follower follower;
     private final PathsAndPoses paths;
-    private final ZeliaRobot robot;
+    private final ForceBot robot;
 
-    public AutoCommands(ZeliaRobot robot, PathsAndPoses paths){
+    public AutoCommands(ForceBot robot, PathsAndPoses paths){
         this.robot = robot;
         this.paths = paths;
     }

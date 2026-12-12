@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+
 import com.pedropathing.ivy.Command;
 
 import org.firstinspires.ftc.teamcode.RobotConstants;
@@ -47,15 +49,33 @@ public class Arms implements Mechanism {
         leftArm.enable();
         rightArm.enable();
     }
+    private void toggle(){
+        if (leftArm.getPosition() > 0.5 || rightArm.getPosition() > 0.5){
+            setArmUp();
+        } else{
+            setArmDown();
+        }
+    }
+
+    public double getPosition(){
+        return leftArm.getPosition();
+    }
+
+    public Command toggleCommand(){
+        return infinite(this::toggle).raceWith(waitMs(1500)).then(stopArmsCommand());
+    }
 
     public Command setArmUpCommand(){
-        return instant(this::setArmUp);
+
+        return infinite(this::setArmUp).raceWith(waitMs(1500)).then(stopArmsCommand());
     }
     public Command setArmDownCommand(){
-        return instant(this::setArmDown);
+
+        return infinite(this::setArmDown).raceWith(waitMs(1500)).then(stopArmsCommand());
     }
     public Command setArmPosCommand(double pos){
-        return instant(()->setArmPos(pos));
+
+        return infinite(()->setArmPos(pos)).raceWith(waitMs(1500)).then(stopArmsCommand());
     }
     /**
      * Returns an instant command that stops all intake actuators.

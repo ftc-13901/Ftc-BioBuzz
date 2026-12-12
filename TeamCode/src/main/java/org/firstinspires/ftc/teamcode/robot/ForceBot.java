@@ -5,7 +5,6 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
-import static org.firstinspires.ftc.teamcode.opmodes.teleop.TeleopFieldOriented.touchpad;
 import static java.lang.Math.atan2;
 import androidx.annotation.NonNull;
 import java.util.Set;
@@ -40,7 +39,7 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.paths.PathsAndPoses;
  * If another command attempts to use the mechanism it will either cancel itself or cancel the
  * command currently using the mechanism.
  */
-public class ZeliaRobot implements NextRobot {
+public class ForceBot implements NextRobot {
     ElapsedTime telemetryTimer = new ElapsedTime();
 
     private Follower follower = null;
@@ -58,7 +57,7 @@ public class ZeliaRobot implements NextRobot {
     private Alliance alliance = Alliance.NONE;
 
     /** NextRobot requires an empty constructor to be able to automatically create this class. */
-    public ZeliaRobot(){}
+    public ForceBot(){}
 
     /**
      * Gets the flywheel mechanism
@@ -147,6 +146,7 @@ public class ZeliaRobot implements NextRobot {
 
 
 
+
     }
 
     /**
@@ -168,33 +168,22 @@ public class ZeliaRobot implements NextRobot {
         }
         telemetryTimer.reset();
 
-        Telemetry.log("Intake Roller Throttle", intake.getRollerThrottle());
-        Telemetry.log("Intake Left Servo Throttle", intake.getLeftServoThrottle());
-        Telemetry.log("Intake Right Servo Throttle", intake.getRightServoThrottle());
+        Telemetry.log("Intake Throttle", intake.getRollerThrottle());
         Telemetry.log("");
-        if (touchpad != null) {
-            Telemetry.log("Touchpad X", touchpad.x.getValue());
-            Telemetry.log("Touchpad Y", touchpad.y.getValue());
-            Telemetry.log("Touchpad Click", touchpad.click.getAsBoolean());
-        }
+        Telemetry.log("Arms Position",arms.getPosition());
         Telemetry.log("");
         Telemetry.log("Flywheel Velocity (RPM)", flywheel.getCurrentRPM());
         Telemetry.log("Flywheel Target Velocity (RPM)", flywheel.getTargetRPM());
         Telemetry.log("Flywheel Velocity Error (RPM)", flywheel.getCurrentRPM() - flywheel.getTargetRPM());
-        Telemetry.log("Flywheel Within Tolerance", flywheel.isReady());
         Telemetry.log("Flywheel Throttle", flywheel.getThrottle());
-        Telemetry.log("Flywheel Activated", flywheel.getActivated());
-        Telemetry.log("");
         Telemetry.log("Windmill Servo Throttle", windmill.getThrottle());
         Telemetry.log("");
         Telemetry.log("Drivetrain Velocity", follower.velocity());
-        Telemetry.log("Drivetrain State", follower.mode().name());
         Telemetry.log("Drivetrain Pose", follower.pose().toString());
         Telemetry.log("Distance from hive", drivetrain.distanceToHive(alliance));
         Telemetry.log("Closest Hive Pose", drivetrain.closestHivePose(follower.pose(), alliance).toString());
         Telemetry.log("");
         Telemetry.log("Alliance", alliance.name());
-        Telemetry.log("drive comm", drivetrain.getDefaultCommand().isScheduled());
         Telemetry.update();
     }
 

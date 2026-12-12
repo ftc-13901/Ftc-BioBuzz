@@ -10,7 +10,7 @@ import com.pedropathing.ivy.Scheduler;
 import org.firstinspires.ftc.teamcode.data.Alliance;
 import org.firstinspires.ftc.teamcode.mechanisms.touchpad.Touchpad;
 import org.firstinspires.ftc.teamcode.opmodes.auto.paths.PathsAndPoses;
-import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
+import org.firstinspires.ftc.teamcode.robot.ForceBot;
 
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
@@ -19,13 +19,13 @@ import dev.nextftc.robot.triggers.Trigger;
 
 @NextTeleop(name = "Touchpad Drive", group = "Touch")
 public class TouchpadDrive extends NextOpMode {
-    private final ZeliaRobot robot;
+    private final ForceBot robot;
     CommandGamepad gp1;
     public static Touchpad touchpad;
     CommandGamepad gp2;
 
 
-    public TouchpadDrive(ZeliaRobot robot) {
+    public TouchpadDrive(ForceBot robot) {
         super(robot);
         this.robot = robot;
         Scheduler.reset();

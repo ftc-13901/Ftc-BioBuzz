@@ -1,12 +1,12 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
-import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
+import org.firstinspires.ftc.teamcode.robot.ForceBot;
 import dev.nextftc.robot.opmode.NextTeleop;
 
 @NextTeleop(name = "2 Controllers - Field Oriented", group = "Joysticks")
 public class TeleopFieldOriented extends BaseTeleOp {
 
-    public TeleopFieldOriented(ZeliaRobot robot) {
+    public TeleopFieldOriented(ForceBot robot) {
         super(robot);
     }
 

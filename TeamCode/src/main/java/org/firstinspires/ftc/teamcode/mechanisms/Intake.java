@@ -193,6 +193,17 @@ public class Intake implements Mechanism {
         return instant(() -> this.setAllThrottle(throttle));
     }
 
+    public void toggle(){
+        if (Math.abs(getRollerThrottle()) > 0.9){
+            stop();
+        }else{
+            intake();
+        }
+    }
+    public Command toggleCommand(){
+        return instant(this::toggle);
+    }
+
     /**
      * Returns an instant command that sets the throttle of all intake actuators to 1 (max).
      * This includes the left and right intake servos, and the intake roller.

@@ -5,7 +5,7 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.pedropathing.ivy.Scheduler;
 
-import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
+import org.firstinspires.ftc.teamcode.robot.ForceBot;
 
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextUtility;
@@ -30,11 +30,11 @@ import dev.nextftc.robot.triggers.Trigger;
 //  dpad left = intake left servo
 @NextUtility(name = "Debug")
 public class DEBUG extends NextOpMode {
-    private final ZeliaRobot robot;
+    private final ForceBot robot;
     CommandGamepad gp1;
     CommandGamepad gp2;
 
-    public DEBUG(ZeliaRobot robot) {
+    public DEBUG(ForceBot robot) {
         super(robot);
         this.robot = robot;
         Scheduler.reset();

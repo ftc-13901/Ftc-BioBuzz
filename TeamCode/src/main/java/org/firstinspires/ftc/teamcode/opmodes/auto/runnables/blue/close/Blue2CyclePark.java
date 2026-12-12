@@ -6,7 +6,7 @@ import com.pedropathing.ivy.Scheduler;
 
 import org.firstinspires.ftc.teamcode.data.Alliance;
 import org.firstinspires.ftc.teamcode.opmodes.auto.commands.Routines;
-import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
+import org.firstinspires.ftc.teamcode.robot.ForceBot;
 
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
@@ -15,13 +15,13 @@ import dev.nextftc.robot.triggers.Trigger;
 @NextAutonomous(name = "Blue2CyclePark", group = "Blue Close")
 public class Blue2CyclePark extends NextOpMode {
 
-    private final ZeliaRobot robot;
+    private final ForceBot robot;
     private Routines routines;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private Command autoRoutine;
 
-    public Blue2CyclePark(ZeliaRobot robot){
+    public Blue2CyclePark(ForceBot robot){
         super(robot);
         this.robot = robot;
         robot.setAlliance(Alliance.BLUE);

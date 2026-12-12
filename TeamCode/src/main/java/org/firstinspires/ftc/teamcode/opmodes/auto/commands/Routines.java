@@ -6,14 +6,14 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import com.pedropathing.ivy.Command;
 
 import org.firstinspires.ftc.teamcode.opmodes.auto.paths.PathsAndPoses;
-import org.firstinspires.ftc.teamcode.robot.ZeliaRobot;
+import org.firstinspires.ftc.teamcode.robot.ForceBot;
 
 public class Routines {
-    private final ZeliaRobot robot;
+    private final ForceBot robot;
     private final PathsAndPoses paths;
     private final AutoCommands commands;
 
-    public Routines(ZeliaRobot robot){
+    public Routines(ForceBot robot){
         this.robot = robot;
         this.paths = new PathsAndPoses(robot.getAlliance());
         this.commands = new AutoCommands(robot, paths);
@@ -22,6 +22,7 @@ public class Routines {
     public Command simpleShootDrive(){
         robot.getFollower().setPose(PathsAndPoses.startFacingUpHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 commands.timedShoot(15000),
                 robot.getDrivetrain().manualArcadeCommand(()->-0.5,()->0)
                         .raceWith(waitMs(2000))
@@ -31,6 +32,7 @@ public class Routines {
     public Command waitSimpleShootDrive(){
         robot.getFollower().setPose(PathsAndPoses.startFacingDownHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 waitMs(10000),
                 commands.timedShoot(15000),
                 robot.getDrivetrain().manualArcadeCommand(()->-0.5,()->0)
@@ -41,6 +43,7 @@ public class Routines {
     public Command shootPark(){
         robot.getFollower().setPose(PathsAndPoses.startFacingUpHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 commands.timedShoot(10000),
                 commands.followPath(paths.startShootToPark())
         );
@@ -49,6 +52,7 @@ public class Routines {
     public Command shootPickup() {
         robot.getFollower().setPose(PathsAndPoses.startFacingUpHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 commands.timedShoot(10000),
                 commands.followPath(paths.startToGardenLineup()),
                 commands.intakePath(paths.gardenPickup()),
@@ -59,6 +63,7 @@ public class Routines {
     public Command shootPickupPark(){
         robot.getFollower().setPose(PathsAndPoses.startFacingUpHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 commands.timedShoot(10000),
                 commands.followPath(paths.startToGardenLineup()),
                 commands.intakePath(paths.gardenPickup()),
@@ -70,6 +75,7 @@ public class Routines {
     public Command full2CycleAuto() {
         robot.getFollower().setPose(PathsAndPoses.startFacingUpHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 commands.timedShoot(5000),
                 commands.followPathTimeout(paths.startToGardenLineup(),2),
                 commands.intakePathTimeout(paths.gardenPickup(),1),
@@ -85,6 +91,7 @@ public class Routines {
     public Command waitFarShootPark(){
         robot.getFollower().setPose(PathsAndPoses.startFacingDownHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 waitMs(8000),
                 robot.setupShoot(),
                 waitMs(2000),
@@ -96,6 +103,7 @@ public class Routines {
     public Command waitFarShootPickup(){
         robot.getFollower().setPose(PathsAndPoses.startFacingDownHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 waitMs(8000),
                 robot.setupShoot(),
                 waitMs(2000),
@@ -109,6 +117,7 @@ public class Routines {
     public Command waitFarShootPickupPark(){
         robot.getFollower().setPose(PathsAndPoses.startFacingDownHive);
         return sequential(
+                robot.getArms().setArmUpCommand(),
                 waitMs(8000),
                 robot.setupShoot(),
                 waitMs(2000),
