@@ -76,6 +76,7 @@ public abstract class BaseTeleOp extends NextOpMode {
 
         // Shoot normally (without moving the drivetrain) while the left trigger is being held
         gp1.rightTrigger().isOver(0.2).whileTrue(robot.shoot());
+        gp1.leftTrigger().isOver(0.2).whileTrue(robot.sideShoot());
 
 
         // Runs the intake backward while D-pad down is held

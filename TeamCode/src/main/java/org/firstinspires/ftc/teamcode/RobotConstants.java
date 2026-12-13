@@ -20,16 +20,8 @@ public class RobotConstants {
 
     /** Constants for the intake Mechanism */
     public static class ArmsConstants{
-        public static final String armsLeftServoName = "LeftArm";
-        public static final String armsRightServoName = "RightArm";
-        public static final NextMotor.Direction armsLeftServoDirection = NextMotor.Direction.REVERSE;
-        public static final NextMotor.Direction armsRightServoDirection = NextMotor.Direction.FORWARD;
-
-        public static final double leftArmUpPosition = 0;
-        public static final double rightArmUpPosition = 0.05;
-
-        public static final double leftArmDownPosition = 0.9;
-        public static final double rightArmDownPosition = 0.9;
+        public static final String armsMotorName = "ArmsMotor";
+        public static final NextMotor.Direction armsMotorDirection = NextMotor.Direction.FORWARD;
     }
     public static class IntakeConstants{
         public static final String intakeRollerName = "intakeRoller";
@@ -111,7 +103,8 @@ public class RobotConstants {
         // THIS SHOULD NEVER BE ON BRAKE THAT'S HOW YOU DESTROY STUFF
         public static final DcMotorEx.ZeroPowerBehavior flywheelZeroPowerBehavior = DcMotorEx.ZeroPowerBehavior.FLOAT;
 
-        public static final int backupflywheelspeedfixed = 2670;
+        public static final int backupflywheelspeed = 2670;
+        public static final int BackupflywheelspeedForSideShoot = 2720;
 
         public static final double
                 kP = 40, // pulled from sample code

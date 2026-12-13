@@ -170,7 +170,10 @@ public class ForceBot implements NextRobot {
 
         Telemetry.log("Intake Throttle", intake.getRollerThrottle());
         Telemetry.log("");
-        Telemetry.log("Arms Position",arms.getPosition());
+        Telemetry.log("Arms State",arms.getState().toString());
+        Telemetry.log("Arms Velocity", arms.getVelocity());
+        Telemetry.log("Arms Timer", arms.getTimer());
+        Telemetry.log("Arms Throttle", arms.getThrottle());
         Telemetry.log("");
         Telemetry.log("Flywheel Velocity (RPM)", flywheel.getCurrentRPM());
         Telemetry.log("Flywheel Target Velocity (RPM)", flywheel.getTargetRPM());
@@ -260,7 +263,25 @@ public class ForceBot implements NextRobot {
      */
     public Command runShoot(){
         return infinite(()->{
-            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.backupflywheelspeedfixed);
+            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.backupflywheelspeed);
+
+            if(flywheel.isReady()) {
+                windmill.forward();
+            } else windmill.stop();
+        }).setEnd((e)-> {
+            flywheel.deactivate();
+            intake.stop();
+            windmill.stop();
+        }).requiring(flywheel,windmill,intake).setStart(()->{
+            windmill.stop();
+            intake.setAllThrottle(0.5);
+            flywheel.setVelocityFromDistance(drivetrain.distanceToHive(alliance));
+            flywheel.activate();
+        });
+    }
+    public Command runAngleShoot(){
+        return infinite(()->{
+            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.BackupflywheelspeedForSideShoot);
 
             if(flywheel.isReady()) {
                 windmill.forward();
@@ -284,6 +305,9 @@ public class ForceBot implements NextRobot {
      */
     public Command shoot(){
         return runShoot();
+    }
+    public Command sideShoot(){
+        return runAngleShoot();
     }
 
     /**

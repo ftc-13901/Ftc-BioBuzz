@@ -3,11 +3,11 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.RobotConstants;
 import org.firstinspires.ftc.teamcode.RobotConstants.ArmsConstants;
 
-import dev.nextftc.hardware.actuators.NextServo;
+import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
 
 /**
@@ -15,67 +15,95 @@ import dev.nextftc.robot.Mechanism;
  * It controls the intake roller, the left intake servo and the right intake servo.
  */
 public class Arms implements Mechanism {
-    NextServo leftArm;
-    NextServo rightArm;
-
+    public enum ArmState{ UP, DOWN, RISING, LOWERING, NONE}
+    private final NextMotor arms;
+    private ArmState state = ArmState.NONE;
+    public ElapsedTime timer = new ElapsedTime();
     /**
      * Creates an Arms
      */
     public Arms(){
-        leftArm = new NextServo(ArmsConstants.armsLeftServoName);
-        leftArm.setDirection(ArmsConstants.armsLeftServoDirection);
-        rightArm = new NextServo(ArmsConstants.armsRightServoName);
-        rightArm.setDirection(ArmsConstants.armsRightServoDirection);
+        arms = new NextMotor(ArmsConstants.armsMotorName);
+        arms.setDirection(ArmsConstants.armsMotorDirection);
     }
-
-    public void setArmPos(double pos){
-        this.enable();
-        leftArm.setPosition(pos);
-        rightArm.setPosition(pos);
-    }
-    public void setArmUp(){
-        this.enable();
-        leftArm.setPosition(ArmsConstants.leftArmUpPosition);
-        rightArm.setPosition(ArmsConstants.rightArmUpPosition);
-    }
-
-    public void setArmDown(){
-        this.enable();
-        leftArm.setPosition(ArmsConstants.leftArmDownPosition);
-        rightArm.setPosition(ArmsConstants.rightArmDownPosition);
-    }
-
-    private void enable(){
-        leftArm.enable();
-        rightArm.enable();
-    }
-    private void toggle(){
-        if (leftArm.getPosition() > 0.5 || rightArm.getPosition() > 0.5){
-            setArmUp();
-        } else{
-            setArmDown();
+    @Override
+    public void periodic() {
+        if(state == ArmState.RISING) {
+            arms.setThrottle(0.5);
+            if (timer.milliseconds() > 500 && Math.abs(arms.getEncoderVelocity().getBaseUnitMagnitude()) < 20) {
+                arms.setThrottle(0);
+                state = ArmState.UP;
+            } else if (timer.milliseconds() > 3000){
+                arms.setThrottle(0);
+                state = ArmState.UP;
+            }
+        }
+        else if(state == ArmState.LOWERING) {
+            arms.setThrottle(-0.5);
+            if (timer.milliseconds() > 500 && Math.abs(arms.getEncoderVelocity().getBaseUnitMagnitude()) < 20) {
+                arms.setThrottle(0);
+                state = ArmState.DOWN;
+            } else if (timer.milliseconds() > 3000){
+                arms.setThrottle(0);
+                state = ArmState.DOWN;
+            }
+        }
+        else if(state == ArmState.UP) {
+            arms.setThrottle(0);
+        }
+        else if(state == ArmState.DOWN) {
+            arms.setThrottle(0);
+        }
+        else if(state == ArmState.NONE) {
+            arms.setThrottle(0);
         }
     }
 
-    public double getPosition(){
-        return leftArm.getPosition();
+
+    public void setState(ArmState toState){
+        arms.setThrottle(0);
+        state =  toState;
+        timer.reset();
+    }
+    public void setArmUp(){
+        setState(ArmState.RISING);
+    }
+    public double getThrottle(){
+        return arms.getThrottle();
+    }
+
+    public double getVelocity(){
+        return arms.getEncoderVelocity().getBaseUnitMagnitude();
+    }
+    public double getTimer(){
+        return timer.milliseconds();
+    }
+    public void setArmDown(){
+        setState(ArmState.LOWERING);
+    }
+    private void toggle(){
+        if (state == ArmState.UP || state == ArmState.RISING){
+            setArmDown();
+        } else{
+            setArmUp();
+        }
+    }
+
+    public ArmState getState(){
+        return state;
     }
 
     public Command toggleCommand(){
-        return infinite(this::toggle).raceWith(waitMs(1500)).then(stopArmsCommand());
+        return instant(this::toggle);
     }
 
     public Command setArmUpCommand(){
 
-        return infinite(this::setArmUp).raceWith(waitMs(1500)).then(stopArmsCommand());
+        return instant(this::setArmUp);
     }
     public Command setArmDownCommand(){
 
-        return infinite(this::setArmDown).raceWith(waitMs(1500)).then(stopArmsCommand());
-    }
-    public Command setArmPosCommand(double pos){
-
-        return infinite(()->setArmPos(pos)).raceWith(waitMs(1500)).then(stopArmsCommand());
+        return instant(this::setArmDown);
     }
     /**
      * Returns an instant command that stops all intake actuators.
@@ -87,11 +115,8 @@ public class Arms implements Mechanism {
     }
 
     private void stop() {
-        leftArm.disable();
-        rightArm.disable();
+        arms.setThrottle(0);
     }
 
-    @Override
-    public void periodic() {}
 
 }
