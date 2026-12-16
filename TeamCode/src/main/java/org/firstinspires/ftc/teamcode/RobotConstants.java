@@ -104,7 +104,7 @@ public class RobotConstants {
         public static final DcMotorEx.ZeroPowerBehavior flywheelZeroPowerBehavior = DcMotorEx.ZeroPowerBehavior.FLOAT;
 
         public static final int backupflywheelspeed = 2670;
-        public static final int BackupflywheelspeedForSideShoot = 2720;
+        public static final int BackupflywheelspeedForBoost1Shoot = 2720;
 
         public static final double
                 kP = 40, // pulled from sample code

@@ -232,8 +232,8 @@ public class ForceBot implements NextRobot {
     public void startDriveTouchpad(Touchpad driveTouchpad, Gamepad driveGamepad){
         drivetrain.setDefaultCommand(
                 drivetrain.manualFieldOrientedCommand(
-                        ()->driveTouchpad.y.getValue(),
-                        ()->driveTouchpad.x.getValue(),
+                        driveTouchpad.y::getValue,
+                        driveTouchpad.x::getValue,
                         ()->driveGamepad.left_stick_x));
         drivetrain.getDefaultCommand().schedule();
     }
@@ -279,9 +279,9 @@ public class ForceBot implements NextRobot {
             flywheel.activate();
         });
     }
-    public Command runAngleShoot(){
+    public Command runBoost1Shoot(){
         return infinite(()->{
-            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.BackupflywheelspeedForSideShoot);
+            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.BackupflywheelspeedForBoost1Shoot);
 
             if(flywheel.isReady()) {
                 windmill.forward();
@@ -306,8 +306,8 @@ public class ForceBot implements NextRobot {
     public Command shoot(){
         return runShoot();
     }
-    public Command sideShoot(){
-        return runAngleShoot();
+    public Command boost1Shoot(){
+        return runBoost1Shoot();
     }
 
     /**

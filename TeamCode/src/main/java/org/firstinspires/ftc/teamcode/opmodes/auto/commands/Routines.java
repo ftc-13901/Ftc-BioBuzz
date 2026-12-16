@@ -33,7 +33,7 @@ public class Routines {
         robot.getFollower().setPose(PathsAndPoses.startFacingDownHive);
         return sequential(
                 robot.getArms().setArmUpCommand(),
-                waitMs(10000),
+                waitMs(6000),
                 commands.timedShoot(15000),
                 robot.getDrivetrain().manualArcadeCommand(()->-0.5,()->0)
                         .raceWith(waitMs(2000))
@@ -75,16 +75,17 @@ public class Routines {
     public Command full2CycleAuto() {
         robot.getFollower().setPose(PathsAndPoses.startFacingUpHive);
         return sequential(
-                robot.getArms().setArmUpCommand(),
-                commands.timedShoot(5000),
-                commands.followPathTimeout(paths.startToGardenLineup(),2),
-                commands.intakePathTimeout(paths.gardenPickup(),1),
-                commands.timedIntake(500),
-                commands.followPathTimeout(paths.pickupBackToStart(),2),
-                commands.followPathTimeout(paths.StartToTurnSpot(),3),
-                commands.followPathTimeout(paths.turnSpotToShoot2(),1),
-                commands.timedShoot(5000),
-                commands.intakePathTimeout(paths.shoot2ToPark(),3)
+                robot.getArms().setArmUpCommand(),                       // get the arms out of the way
+                commands.timedShoot(8000),                                      // shoot for 5 sec
+                commands.followPathTimeout(paths.startToGardenLineup(),2),  // go to the garden lineup
+                commands.intakePathTimeout(paths.gardenPickup(),1),          // intake the balls
+                commands.timedIntake(500),                                       // intake for 0.5 sec
+                commands.followPathTimeout(paths.pickupBackToStart(),2),    // go back to the start
+                waitMs(10*1000),                                               // wait 10 sec
+                commands.followPathTimeout(paths.StartToTurnSpot(),3),       // go to the turn spot
+                commands.followPathTimeout(paths.turnSpotToShoot2(),1),      // go to the shoot spot
+                commands.timedShoot(5000),                                       // shoot for 5 sec
+                commands.intakePathTimeout(paths.shoot2ToPark(),3)           // Park
         );
     }
 

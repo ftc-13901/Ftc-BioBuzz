@@ -42,8 +42,8 @@ public abstract class BaseTeleOp extends NextOpMode {
         robot.init(); // MUST CALL BEFORE RUNNING STUFF
 
         // Reset Heading
-//        gp2.start().or(gp2.triangle()).onTrue(instant(()->robot.getFollower().localizer.setHeading(0)));
-        gp2.back().onTrue(instant(() -> robot.getFollower().setPose(PathsAndPoses.startFacingUpHive)));
+        gp2.start().or(gp2.triangle()).onTrue(instant(()->robot.getFollower().localizer.setHeading(0)));
+//        gp2.back().onTrue(instant(() -> robot.getFollower().setPose(PathsAndPoses.startFacingUpHive)));
 //      -------- Gamepad 1 & 2 --------
 
 // The UH-OH something got stuck.™ Rotates everything backward while the back button is being held
@@ -75,9 +75,8 @@ public abstract class BaseTeleOp extends NextOpMode {
 //                .onFalse(instant(()->robot.getDrivetrain().getDefaultCommand().schedule()));
 
         // Shoot normally (without moving the drivetrain) while the left trigger is being held
-        gp1.rightTrigger().isOver(0.2).whileTrue(robot.shoot());
-        gp1.leftTrigger().isOver(0.2).whileTrue(robot.sideShoot());
-
+        gp1.rightTrigger().isOver(0.2).and(gp1.leftTrigger().isUnder(0.2)).whileTrue(robot.shoot());
+        gp1.leftTrigger().isOver(0.2).and(gp1.rightTrigger().isUnder(0.2)).whileTrue(robot.boost1Shoot());
 
         // Runs the intake backward while D-pad down is held
         gp1.b()
