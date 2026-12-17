@@ -51,7 +51,7 @@ public class RobotConstants {
         // THIS SHOULD NEVER BE ON BRAKE THAT'S HOW YOU DESTROY STUFF
         public static final NextMotor.ZeroPowerBehavior flywheelZeroPowerBehavior = NextMotor.ZeroPowerBehavior.FLOAT;
 
-        public static final double VELOCITY_TOLERANCE_RPM = 45;
+        public static final double VELOCITY_TOLERANCE_RPM = 30;
         public static final AngularVelocity VELOCITY_TOLERANCE = RotationsPerMinute.of(VELOCITY_TOLERANCE_RPM); // This is in Ticks per second not RPM
 
 
@@ -103,14 +103,14 @@ public class RobotConstants {
         // THIS SHOULD NEVER BE ON BRAKE THAT'S HOW YOU DESTROY STUFF
         public static final DcMotorEx.ZeroPowerBehavior flywheelZeroPowerBehavior = DcMotorEx.ZeroPowerBehavior.FLOAT;
 
-        public static final int backupflywheelspeed = 2670;
-        public static final int BackupflywheelspeedForBoost1Shoot = 2720;
+        public static final int backupFlywheelSpeed = 2700;
+        public static final int backupFlywheelSpeedForBoost1Shoot = backupFlywheelSpeed + 50;
 
         public static final double
                 kP = 40, // pulled from sample code
                 kI = 0,  // pulled from sample code
                 kD = 0, // pulled from sample code
-                kF = 12.5; // pulled from sample code
+                kF = 13; // pulled from sample code
 
 
 

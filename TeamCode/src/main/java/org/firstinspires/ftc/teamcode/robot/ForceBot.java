@@ -263,7 +263,7 @@ public class ForceBot implements NextRobot {
      */
     public Command runShoot(){
         return infinite(()->{
-            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.backupflywheelspeed);
+            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.backupFlywheelSpeed);
 
             if(flywheel.isReady()) {
                 windmill.forward();
@@ -281,7 +281,7 @@ public class ForceBot implements NextRobot {
     }
     public Command runBoost1Shoot(){
         return infinite(()->{
-            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.BackupflywheelspeedForBoost1Shoot);
+            flywheel.setTargetRPM(RobotConstants.BackupFlywheelConstants.backupFlywheelSpeedForBoost1Shoot);
 
             if(flywheel.isReady()) {
                 windmill.forward();

@@ -7,6 +7,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import com.pedropathing.ivy.Scheduler;
 
+import org.firstinspires.ftc.teamcode.RobotConstants;
 import org.firstinspires.ftc.teamcode.mechanisms.touchpad.Touchpad;
 import org.firstinspires.ftc.teamcode.opmodes.auto.paths.PathsAndPoses;
 import org.firstinspires.ftc.teamcode.robot.ForceBot;
@@ -67,7 +68,7 @@ public abstract class BaseTeleOp extends NextOpMode {
 
         // Shoot with just a rpm with the right bumper held down
         gp1.y()
-                .whileTrue(robot.shootAtRPM(2678));
+                .whileTrue(robot.shootAtRPM(RobotConstants.BackupFlywheelConstants.backupFlywheelSpeed + 100));
 
         // Turn to target (whilst still allowing movement) and shoot while the Right Trigger is being held
 //        gp1.leftTrigger().isOver(0.2)

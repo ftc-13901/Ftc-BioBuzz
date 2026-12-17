@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.vision.VisionPortal;
@@ -116,6 +118,34 @@ public class AprilTagProcessingWebcam {
         }
 
 
+    }
+    public Pose3D getPoseEstimate(){
+        double addedX = 0;
+        double addedY = 0;
+        double addedZ = 0;
+        double addedYaw = 0;
+        double addedPitch = 0;
+        double addedRoll = 0;
+        for (AprilTagClusterDetection cluster: detectedTagClusters) {
+            addedX+=cluster.robotPose.getPosition().x;
+            addedY+=cluster.robotPose.getPosition().y;
+            addedZ+=cluster.robotPose.getPosition().z;
+            addedYaw+=cluster.robotPose.getOrientation().getYaw();
+            addedPitch+=cluster.robotPose.getOrientation().getPitch();
+            addedRoll+=cluster.robotPose.getOrientation().getRoll();
+        }
+        if(!detectedTagClusters.isEmpty()){
+            addedX/=detectedTagClusters.size();
+            addedY/=detectedTagClusters.size();
+            addedZ/=detectedTagClusters.size();
+            addedYaw/=detectedTagClusters.size();
+            addedPitch/=detectedTagClusters.size();
+            addedRoll/=detectedTagClusters.size();
+        }
+        Position position = new Position(DistanceUnit.INCH, addedX, addedY, addedZ, System.nanoTime());
+        YawPitchRollAngles angles = new YawPitchRollAngles(AngleUnit.RADIANS, addedYaw, addedPitch, addedRoll, System.nanoTime());
+
+        return new Pose3D(position, angles);
     }
 
 }
