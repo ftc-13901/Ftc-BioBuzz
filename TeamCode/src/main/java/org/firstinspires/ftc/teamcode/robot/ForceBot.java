@@ -51,6 +51,7 @@ public class ForceBot implements NextRobot {
     private final Intake intake = new Intake();
     private final Windmill windmill = new Windmill();
     private final Drivetrain drivetrain = new Drivetrain();
+//    private final Webcam webcam = new Webcam();
 
     private final Arms arms = new Arms();
 
@@ -120,6 +121,7 @@ public class ForceBot implements NextRobot {
             follower = Constants.create(dev.nextftc.hardware.RobotController.hardwareMap());
             follower.setPose(PathsAndPoses.startFacingUpHive);
             drivetrain.setFollower(follower);
+//            webcam.setFollower(follower);
         }
 
         return follower;
@@ -138,7 +140,9 @@ public class ForceBot implements NextRobot {
             follower.setPose(pose);
         }
         if(hw!=null) flywheel.init(hw);
+//        if(hw!=null) webcam.init(hw);
         drivetrain.setFollower(getFollower());
+//        webcam.setFollower(getFollower());
         schedule(
             infinite(this::loop)
         );
@@ -180,6 +184,8 @@ public class ForceBot implements NextRobot {
         Telemetry.log("Flywheel Velocity Error (RPM)", flywheel.getCurrentRPM() - flywheel.getTargetRPM());
         Telemetry.log("Flywheel Throttle", flywheel.getThrottle());
         Telemetry.log("Windmill Servo Throttle", windmill.getThrottle());
+        Telemetry.log("");
+//        Telemetry.log("Clusters Detected", webcam.getAprilTagProcessingWebcam().getNumberOfDetectedClusters());
         Telemetry.log("");
         Telemetry.log("Drivetrain Velocity", follower.velocity());
         Telemetry.log("Drivetrain Pose", follower.pose().toString());
@@ -392,7 +398,7 @@ public class ForceBot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(intake, flywheel, windmill, drivetrain, arms);
+        return Set.of(intake, flywheel, windmill, drivetrain, arms/*, webcam*/);
     }
 
 }

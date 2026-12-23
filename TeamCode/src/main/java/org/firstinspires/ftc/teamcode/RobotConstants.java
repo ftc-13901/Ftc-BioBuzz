@@ -7,6 +7,11 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
+
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.units.measuretypes.Angle;
 import dev.nextftc.units.measuretypes.AngularVelocity;
@@ -180,5 +185,16 @@ public class RobotConstants {
                 hivePoseRed1,hivePoseRed2,
                 hivePoseBlue1,hivePoseBlue2};
 
+    }
+
+    public static class VisionConstants{
+        public static final String webcamDeviceName = "Webcam 1";
+        public static final boolean useWebcam = true;
+        public static final boolean useAprilTags = true;
+        public static final boolean useAprilTagLocalization = (useAprilTags && useWebcam);
+
+        public static final int minimumClustersForLocalization = 2;
+        public static final Position cameraPosition = new Position(DistanceUnit.INCH, 0, -4.5, 13.5, System.nanoTime());
+        public static final YawPitchRollAngles cameraOrientation = new YawPitchRollAngles(AngleUnit.DEGREES, 180, 0, 50, System.nanoTime());
     }
 }
