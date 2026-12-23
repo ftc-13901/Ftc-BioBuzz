@@ -193,8 +193,8 @@ public class RobotConstants {
         public static final boolean useAprilTags = true;
         public static final boolean useAprilTagLocalization = (useAprilTags && useWebcam);
 
-        public static final int minimumClustersForLocalization = 2;
-        public static final Position cameraPosition = new Position(DistanceUnit.INCH, 0, -4.5, 13.5, System.nanoTime());
+        public static final int minimumClustersForLocalization = 1;
+        public static final Position cameraPosition = new Position(DistanceUnit.INCH, 0, -13.5, 4.5, System.nanoTime());
         public static final YawPitchRollAngles cameraOrientation = new YawPitchRollAngles(AngleUnit.DEGREES, 180, 0, 50, System.nanoTime());
     }
 }

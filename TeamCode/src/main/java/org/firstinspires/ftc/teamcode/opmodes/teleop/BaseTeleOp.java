@@ -32,6 +32,7 @@ public abstract class BaseTeleOp extends NextOpMode {
 
     @Override
     public void start() {
+
         Trigger.Companion.getDefaultEventLoop().clear();
 
 

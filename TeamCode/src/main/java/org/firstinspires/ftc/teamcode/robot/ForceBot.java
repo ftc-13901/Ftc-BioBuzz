@@ -51,7 +51,7 @@ public class ForceBot implements NextRobot {
     private final Intake intake = new Intake();
     private final Windmill windmill = new Windmill();
     private final Drivetrain drivetrain = new Drivetrain();
-//    private final Webcam webcam = new Webcam();
+    private final Webcam webcam = new Webcam();
 
     private final Arms arms = new Arms();
 
@@ -96,6 +96,10 @@ public class ForceBot implements NextRobot {
         return drivetrain;
     }
 
+    public Webcam getWebcam(){
+        return webcam;
+    }
+
     /**
      * Sets the Alliance color
      * @param alliance The Alliance that the robot is currently a part of.
@@ -121,7 +125,7 @@ public class ForceBot implements NextRobot {
             follower = Constants.create(dev.nextftc.hardware.RobotController.hardwareMap());
             follower.setPose(PathsAndPoses.startFacingUpHive);
             drivetrain.setFollower(follower);
-//            webcam.setFollower(follower);
+            webcam.setFollower(follower);
         }
 
         return follower;
@@ -140,13 +144,15 @@ public class ForceBot implements NextRobot {
             follower.setPose(pose);
         }
         if(hw!=null) flywheel.init(hw);
-//        if(hw!=null) webcam.init(hw);
+        if(hw!=null) webcam.init(hw);
         drivetrain.setFollower(getFollower());
-//        webcam.setFollower(getFollower());
+        webcam.setFollower(getFollower());
         schedule(
             infinite(this::loop)
         );
         telemetryTimer.reset();
+        webcam.enable();
+
 
 
 
@@ -157,6 +163,7 @@ public class ForceBot implements NextRobot {
      * The main loop. Currently, it only needs to update telemetry.
      */
     private void loop() {
+        webcam.enable();
         updateTelemetry();
     }
 
@@ -185,7 +192,7 @@ public class ForceBot implements NextRobot {
         Telemetry.log("Flywheel Throttle", flywheel.getThrottle());
         Telemetry.log("Windmill Servo Throttle", windmill.getThrottle());
         Telemetry.log("");
-//        Telemetry.log("Clusters Detected", webcam.getAprilTagProcessingWebcam().getNumberOfDetectedClusters());
+        Telemetry.log("Clusters Detected", webcam.getAprilTagProcessingWebcam().getNumberOfDetectedClusters());
         Telemetry.log("");
         Telemetry.log("Drivetrain Velocity", follower.velocity());
         Telemetry.log("Drivetrain Pose", follower.pose().toString());
@@ -398,7 +405,7 @@ public class ForceBot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(intake, flywheel, windmill, drivetrain, arms/*, webcam*/);
+        return Set.of(intake, flywheel, windmill, drivetrain, arms, webcam);
     }
 
 }
